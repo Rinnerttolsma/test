@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Will you be my Valentine?</title>
+  <title>Wil jij mijn valentijn zijn?</title>
 
   <!-- Confetti library -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -13,8 +13,8 @@
       --bg1: #ffd6e7;
       --bg2: #ffeef6;
       --card: #ffffffcc;
-      --yes: #ff3b7a;
-      --yesHover: #ff1f68;
+      --ja: #ff3b7a;
+      --jaHover: #ff1f68;
     }
 
     * { box-sizing: border-box; }
@@ -86,14 +86,14 @@
       transition: transform .12s ease, background .12s ease;
     }
 
-    #yesBtn {
+    #jaBtn {
       left: 18%;
-      background: var(--yes);
+      background: var(--ja);
       color: #fff;
     }
-    #yesBtn:hover { background: var(--yesHover); }
+    #jaBtn:hover { background: var(--jaHover); }
 
-    #noBtn {
+    #neeBtn {
       left: 62%;
       background: #e5e7eb;
       color: #111827;
@@ -171,15 +171,15 @@
             fill="#ff7aa2"/>
     </svg>
 
-    <h1>nirali will you be my valentine?</h1>
+    <h1>Maud wil jij mijn valentijn zijn?</h1>
 
     <section class="button-zone" id="zone">
-      <button id="yesBtn">Yes</button>
-      <button id="noBtn">No</button>
+      <button id="jaBtn">ja</button>
+      <button id="noBtn">nee</button>
     </section>
 
     <!-- HINT -->
-    <div class="hint" id="hint">“No” seems a bit shy 😈</div>
+    <div class="hint" id="hint">“Nee” is misschien een beetje verlegen 😈</div>
 
     <section class="result" id="result">
       <h2>YAY! 🎉</h2>
@@ -243,21 +243,21 @@
       }, 300);
     }
 
-    /* ---------- YES BUTTON GROWS ---------- */
-    let yesScale = 1;
+    /* ---------- ja BUTTON GROWS ---------- */
+    let jaScale = 1;
     function growYes() {
-      yesScale = Math.min(2.2, yesScale + 0.1);
-      yesBtn.style.transform = `translateY(-50%) scale(${yesScale})`;
+      jaScale = Math.min(2.2, jaScale + 0.1);
+      jaBtn.style.transform = `translateY(-50%) scale(${yesScale})`;
     }
 
-    /* ---------- NO BUTTON RUNS AWAY ---------- */
+    /* ---------- nee BUTTON RUNS AWAY ---------- */
     function clamp(n, min, max) {
       return Math.max(min, Math.min(max, n));
     }
 
-    function moveNo(px, py) {
+    function movenee(px, py) {
       const z = zone.getBoundingClientRect();
-      const b = noBtn.getBoundingClientRect();
+      const b = neeBtn.getBoundingClientRect();
 
       let dx = (b.left + b.width / 2) - px;
       let dy = (b.top + b.height / 2) - py;
@@ -289,8 +289,8 @@
 
     noBtn.addEventListener("click", e => e.preventDefault());
 
-    /* ---------- YES CLICK ---------- */
-    yesBtn.addEventListener("click", () => {
+    /* ---------- ja CLICK ---------- */
+    jaBtn.addEventListener("click", () => {
       zone.style.display = "none";
       hint.style.display = "none";     // HIDE THE HINT
       result.style.display = "block";
@@ -300,6 +300,7 @@
   </script>
 </body>
 </html>
+
 
 
 
